@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1f3a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Amway Harga" />
+  <title>Cek Harga Amway Mei 2026</title>
+  <!-- Favicon & Apple Touch Icon: Huruf A hitam di atas lingkaran putih -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Ccircle cx='90' cy='90' r='88' fill='%23ffffff'/%3E%3Ctext x='90' y='128' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='112' font-weight='900' fill='%23000000'%3EA%3C/text%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Ccircle cx='90' cy='90' r='88' fill='%23ffffff'/%3E%3Ctext x='90' y='128' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='112' font-weight='900' fill='%23000000'%3EA%3C/text%3E%3C/svg%3E" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              dark: '#1f3a2e',
+              DEFAULT: '#2d5242',
+              light: '#4a7562',
+              sage: '#e8efe9',
+              muted: '#d3dfd6',
+            },
+            warm: {
+              bg: '#f7f6f2',
+              card: '#ffffff',
+              border: '#e5e2dc',
+              text: '#292724',
+              sub: '#6b665f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Sembunyikan scrollbar di filter chip horizontal */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Animasi halus untuk modal drawer & toast */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="bg-warm-bg text-warm-text font-sans antialiased pb-28 selection:bg-brand-sage selection:text-brand-dark">
+
+  <!-- Sticky Header & Search Bar -->
+  <header class="sticky top-0 z-30 bg-brand-dark text-white shadow-md">
+    <div class="max-w-lg mx-auto px-3 pt-3 pb-2.5">
+      <!-- Judul Ringkas -->
+      <div class="flex items-center justify-between mb-2.5">
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight leading-none">Cek Harga Amway</h1>
+          <p class="text-[11px] text-brand-sage/90 mt-0.5 font-medium">Daftar Harga ABO / PP • Mei 2026</p>
+        </div>
+        <span id="productCountBadge" class="text-[11px] font-semibold bg-white/15 border border-white/20 px-2.5 py-1 rounded-full">
+          0 produk
+        </span>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-warm-sub absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Cari nama, kode, kategori, sub-kategori..."
+          class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-white text-warm-text placeholder:text-warm-sub/80 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-light shadow-inner"
+          autocomplete="off"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-warm-sub hover:bg-warm-bg active:scale-95"
+          aria-label="Hapus pencarian"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bar Kategori & Toggle Harga (Latar Terang agar Kontras Tinggi) -->
+    <div class="bg-warm-card border-b border-warm-border text-warm-text">
+      <div class="max-w-lg mx-auto px-3 py-2 space-y-2">
+        <!-- Filter Chips Kategori Utama (Geser Horizontal) -->
+        <div id="categoryChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
+          <!-- Chip di-render lewat JS -->
+        </div>
+
+        <!-- Toggle Tampilan Harga -->
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <span class="text-[11px] font-semibold text-warm-sub shrink-0">Tampilan:</span>
+          <div class="grid grid-cols-3 gap-1 bg-warm-bg p-0.5 rounded-lg w-full border border-warm-border">
+            <button data-mode="both" class="price-mode-btn text-[11px] font-bold py-1.5 rounded-md transition-all bg-brand-dark text-white shadow-sm">
+              Keduanya
+            </button>
+            <button data-mode="abo" class="price-mode-btn text-[11px] font-bold py-1.5 rounded-md transition-all text-warm-sub hover:text-warm-text">
+              Harga ABO/PP
+            </button>
+            <button data-mode="retail" class="price-mode-btn text-[11px] font-bold py-1.5 rounded-md transition-all text-warm-sub hover:text-warm-text">
+              Harga Eceran
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main List Produk -->
+  <main class="max-w-lg mx-auto px-3 pt-3">
+    <div id="productList" class="space-y-2.5">
+      <!-- Kartu produk di-render lewat JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-12 px-4">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-brand-sage text-brand-dark flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+        </svg>
+      </div>
+      <p class="font-bold text-sm text-warm-text">Produk tidak ditemukan</p>
+      <p class="text-xs text-warm-sub mt-1">Coba kata kunci lain atau ubah filter kategori ke "Semua".</p>
+    </div>
+  </main>
+
+  <!-- Floating Bottom Bar (Keranjang / Kalkulator) -->
+  <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-warm-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-lg mx-auto px-3 py-2.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5">
+          <span id="cartItemCount" class="inline-flex items-center justify-center bg-brand-dark text-white text-[11px] font-extrabold min-w-[20px] h-5 px-1.5 rounded-full">0</span>
+          <span class="text-xs font-bold text-warm-text truncate">Item dipilih</span>
+          <span class="text-[11px] font-semibold text-brand-light">• PV <span id="barTotalPv">0,000</span></span>
+        </div>
+        <div class="flex items-baseline gap-2 mt-0.5">
+          <span class="text-sm font-extrabold text-brand-dark" id="barTotalAbo">Rp 0</span>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">Margin <span id="barTotalProfit">Rp 0</span></span>
+        </div>
+      </div>
+      <button
+        id="openCartBtn"
+        type="button"
+        class="shrink-0 bg-brand-dark hover:bg-brand active:scale-95 text-white font-bold text-xs px-4 py-3 rounded-xl shadow-sm flex items-center gap-1.5 transition"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9m-9-4h4"></path>
+        </svg>
+        Kalkulator
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal / Drawer Keranjang & Kalkulator -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/50 backdrop-blur-[2px]">
+    <div id="cartModalBackdrop" class="absolute inset-0"></div>
+    <div class="relative w-full max-w-lg bg-warm-bg rounded-t-2xl shadow-2xl max-h-[88vh] flex flex-col animate-slide-up overflow-hidden">
+      <!-- Header Modal -->
+      <div class="bg-brand-dark text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-sm font-extrabold">Kalkulator & Keranjang Belanja</h2>
+          <p class="text-[11px] text-brand-sage/90">Ringkasan harga ABO/PP, Eceran, PV & BV</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Isi Item Keranjang -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Item di-render lewat JS -->
+      </div>
+
+      <!-- Ringkasan Total & Tombol Aksi -->
+      <div class="bg-white border-t border-warm-border p-4 space-y-3 shrink-0">
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-warm-bg rounded-xl p-2.5 border border-warm-border">
+            <p class="text-[10px] font-semibold text-warm-sub uppercase tracking-wide">Total Harga ABO/PP</p>
+            <p id="modalTotalAbo" class="text-sm font-extrabold text-brand-dark mt-0.5">Rp 0</p>
+          </div>
+          <div class="bg-warm-bg rounded-xl p-2.5 border border-warm-border">
+            <p class="text-[10px] font-semibold text-warm-sub uppercase tracking-wide">Total Harga Eceran</p>
+            <p id="modalTotalRetail" class="text-sm font-extrabold text-warm-text mt-0.5">Rp 0</p>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200 col-span-2 flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-emerald-800 uppercase tracking-wide">Est. Margin Eceran</p>
+              <p id="modalTotalProfit" class="text-base font-extrabold text-emerald-700 leading-tight mt-0.5">Rp 0</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] font-bold text-brand-dark">PV: <span id="modalTotalPv">0,000</span></p>
+              <p class="text-[11px] font-semibold text-warm-sub">BV: <span id="modalTotalBv">0</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Opsi Centang Output WhatsApp -->
+        <div class="bg-warm-bg rounded-xl p-2.5 border border-warm-border">
+          <p class="text-[10px] font-bold text-warm-sub uppercase tracking-wide mb-1.5">Tampilkan di Teks WhatsApp:</p>
+          <div class="flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] font-semibold text-warm-text">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="optAbo" type="checkbox" checked class="w-4 h-4 accent-brand-dark rounded" />
+              <span>Harga ABO/PP</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="optRetail" type="checkbox" checked class="w-4 h-4 accent-brand-dark rounded" />
+              <span>Harga Eceran</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="optMargin" type="checkbox" checked class="w-4 h-4 accent-brand-dark rounded" />
+              <span>Est. Margin Eceran</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="optPv" type="checkbox" checked class="w-4 h-4 accent-brand-dark rounded" />
+              <span>Total PV</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input id="optBv" type="checkbox" checked class="w-4 h-4 accent-brand-dark rounded" />
+              <span>Total BV</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button
+            id="clearCartBtn"
+            type="button"
+            class="px-3.5 py-3 rounded-xl border border-red-200 bg-red-50 text-red-700 font-bold text-xs hover:bg-red-100 active:scale-95 transition"
+          >
+            Kosongkan
+          </button>
+          <button
+            id="copySummaryBtn"
+            type="button"
+            class="flex-1 bg-brand-dark hover:bg-brand active:scale-95 text-white font-bold text-xs py-3 px-4 rounded-xl shadow flex items-center justify-center gap-2 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+            </svg>
+            Salin Ringkasan (WhatsApp)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-[60] opacity-0 transition-opacity duration-200 bg-warm-text text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+    Tersalin!
+  </div>
+
+  <script>
+    // Data lengkap produk Daftar Harga ABO/Pelanggan Prioritas Mei 2026
+    // PV dan BV disimpan sebagai angka (desimal PV dikalikan sesuai format asli, e.g., 61.570 = 61570 / 1000)
+    const rawCatalog = [
+      // --- KATEGORI: Nutrilite ---
+      { code: "301700", name: "Double X", size: "186 tab", pv: 61.570, bv: 609910, abo: 677000, retail: 745000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "301701", name: "Refill Double X", size: "186 tab", pv: 59.711, bv: 590991, abo: 656000, retail: 722000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "304271", name: "Daily", size: "70 tab", pv: 27.273, bv: 281081, abo: 312000, retail: 343000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "300415", name: "Hi-Protein All Plant Protein", size: "450 g", pv: 42.769, bv: 430631, abo: 478000, retail: 526000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "302578", name: "Hi-Protein Green Tea", size: "450 g", pv: 42.769, bv: 430631, abo: 478000, retail: 526000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "300325", name: "Hi-Protein Berry", size: "500 g", pv: 42.769, bv: 430631, abo: 478000, retail: 526000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "307580", name: "Hi-Protein Chocolate", size: "500 g", pv: 42.769, bv: 430631, abo: 478000, retail: 526000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "302594", name: "Hi-Protein All Plant Family Size", size: "900 g", pv: 78.099, bv: 787387, abo: 874000, retail: 961000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "302736", name: "Hi-Fiber", size: "30 sachet x 4,5 g", pv: 43.388, bv: 447748, abo: 497000, retail: 547000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "249666", name: "Gut (New Probiotic)", size: "30 sachet x 3 g", pv: 57.654, bv: 539640, abo: 599000, retail: 659000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "126136", name: "Triple Omega-3", size: "60 softgel", pv: 52.745, bv: 493694, abo: 548000, retail: 603000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "126132", name: "Triple Omega-3", size: "30 softgel", pv: 29.934, bv: 280180, abo: 311000, retail: 342000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "304692", name: "I-Defense", size: "60 tab", pv: 27.143, bv: 267568, abo: 297000, retail: 327000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "300170", name: "Vitamin B Complex Double Layer", size: "60 tab", pv: 18.285, bv: 189189, abo: 210000, retail: 231000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "309745", name: "Bio C Plus Extended Release", size: "60 tab", pv: 26.446, bv: 267568, abo: 297000, retail: 327000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "304238", name: "Wheat Germ E", size: "100 softgel", pv: 21.281, bv: 220721, abo: 245000, retail: 270000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "307594", name: "Vitamin D3 1000 IU", size: "60 softgel", pv: 19.250, bv: 193694, abo: 215000, retail: 237000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "300606", name: "Cal Mag D", size: "180 tab", pv: 21.281, bv: 208108, abo: 231000, retail: 254000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "300108", name: "Glucosamine with Boswellia", size: "150 kapsul", pv: 45.558, bv: 444144, abo: 493000, retail: 542000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "305924", name: "Iron Folic Plus", size: "120 tab", pv: 18.698, bv: 197297, abo: 219000, retail: 241000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "301315", name: "Lecithin E", size: "110 tab", pv: 23.244, bv: 234234, abo: 260000, retail: 286000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "308600", name: "Dia B Chrompic", size: "120 kapsul", pv: 49.174, bv: 508108, abo: 564000, retail: 620000, cat: "Nutrilite", sub: "General Supplement" },
+      { code: "309293", name: "Mixed Collagen Drink", size: "30 x sachet 5 g", pv: 71.821, bv: 705405, abo: 783000, retail: 861000, cat: "Nutrilite", sub: "General Supplement" },
+
+      { code: "304237", name: "Acerola C 100", size: "110 tab", pv: 29.855, bv: 300901, abo: 334000, retail: 367000, cat: "Nutrilite", sub: "Children Supplement" },
+      { code: "304199", name: "Chewable Iron", size: "80 tab", pv: 15.806, bv: 163063, abo: 181000, retail: 199000, cat: "Nutrilite", sub: "Children Supplement" },
+      { code: "305847", name: "Chewable Cal Mag", size: "80 tab", pv: 20.248, bv: 210811, abo: 234000, retail: 257000, cat: "Nutrilite", sub: "Children Supplement" },
+      { code: "123043", name: "Chewyvit", size: "60 tab", pv: 21.753, bv: 214414, abo: 238000, retail: 262000, cat: "Nutrilite", sub: "Children Supplement" },
+
+      { code: "300497", name: "Primrose Plus", size: "60 softgel", pv: 30.785, bv: 300901, abo: 334000, retail: 367000, cat: "Nutrilite", sub: "Herbal Supplement" },
+      { code: "301831", name: "Liver Health with Milk Thistle and Dandellion Plus", size: "60 tab", pv: 43.388, bv: 433333, abo: 481000, retail: 529000, cat: "Nutrilite", sub: "Herbal Supplement" },
+      { code: "305923", name: "Garlic & Licorice", size: "150 tab", pv: 36.570, bv: 348649, abo: 387000, retail: 426000, cat: "Nutrilite", sub: "Herbal Supplement" },
+      { code: "301106", name: "Cistanche", size: "60 tab", pv: 60.640, bv: 577477, abo: 641000, retail: 705000, cat: "Nutrilite", sub: "Herbal Supplement" },
+      { code: "308007", name: "Bilberry with Lutein", size: "62 softgel", pv: 53.926, bv: 514414, abo: 571000, retail: 628000, cat: "Nutrilite", sub: "Herbal Supplement" },
+      { code: "317577", name: "Herbal Good Sleep", size: "30 tab", pv: 24.063, bv: 236937, abo: 263000, retail: 289000, cat: "Nutrilite", sub: "Herbal Supplement" },
+
+      { code: "308892", name: "Phytopowder Lemon Canister", size: "360 g", pv: 37.913, bv: 369369, abo: 410000, retail: 451000, cat: "Nutrilite", sub: "Healthy Beverage" },
+      { code: "308893", name: "Phytopowder Cherry Canister", size: "360 g", pv: 37.913, bv: 369369, abo: 410000, retail: 451000, cat: "Nutrilite", sub: "Healthy Beverage" },
+
+      { code: "317690", name: "Starter Pack", size: "1 bundle", pv: 350.000, bv: 3427027, abo: 3804000, retail: 4185000, cat: "Nutrilite", sub: "Paket Nutrilite FastFit Bundle", note: "Isi: 2 BodyKey (bisa pilih rasa), 2 Hi Protein (bisa pilih rasa), 1 Hi-Fiber, 1 Lecithin E, 1 Daily, 1 XS Ignite" },
+
+      { code: "304489", name: "BodyKey Drink - Berry", size: "14 sachet", pv: 56.715, bv: 524324, abo: 582000, retail: 640000, cat: "Nutrilite", sub: "Weight Management Products" },
+      { code: "304490", name: "BodyKey Drink - Chocolate", size: "14 sachet", pv: 56.715, bv: 524324, abo: 582000, retail: 640000, cat: "Nutrilite", sub: "Weight Management Products" },
+      { code: "304492", name: "BodyKey Drink - Café Latte", size: "14 sachet", pv: 56.715, bv: 524324, abo: 582000, retail: 640000, cat: "Nutrilite", sub: "Weight Management Products" },
+      { code: "300193", name: "Carb Blocker 2", size: "90 tab", pv: 47.417, bv: 462162, abo: 513000, retail: 564000, cat: "Nutrilite", sub: "Weight Management Products" },
+      { code: "307085", name: "GreenTrim", size: "60 tab", pv: 61.260, bv: 582883, abo: 647000, retail: 712000, cat: "Nutrilite", sub: "Weight Management Products" },
+      { code: "319109", name: "XS Ignite Moro Red Orange Drink", size: "30 x 3,5 g", pv: 56.306, bv: 554054, abo: 615000, retail: 677000, cat: "Nutrilite", sub: "Weight Management Products" },
+      { code: "319111", name: "XS Multiply Mixed Berries Flavored Drink", size: "30 x 7 g", pv: 57.654, bv: 566667, abo: 629000, retail: 692000, cat: "Nutrilite", sub: "Weight Management Products" },
+
+      // --- KATEGORI: Artistry Skincare ---
+      { code: "127571", name: "Rich Cream", size: "50 g", pv: 404.154, bv: 3782883, abo: 4199000, retail: 4619000, cat: "Artistry Skincare", sub: "Anti Aging - LONGXEVITY" },
+      { code: "127573", name: "Eye Cream", size: "15 g", pv: 200.296, bv: 1874775, abo: 2081000, retail: 2289000, cat: "Artistry Skincare", sub: "Anti Aging - LONGXEVITY" },
+      { code: "127575", name: "Rich Cream - refill", size: "50 g", pv: 337.744, bv: 3242342, abo: 3599000, retail: 3959000, cat: "Artistry Skincare", sub: "Anti Aging - LONGXEVITY" },
+      { code: "127577", name: "Eye Cream - refill", size: "15 g", pv: 166.010, bv: 1593694, abo: 1769000, retail: 1946000, cat: "Artistry Skincare", sub: "Anti Aging - LONGXEVITY" },
+
+      { code: "126219", name: "Labs Illuminating Set", size: "1 set", pv: 256.699, bv: 2521622, abo: 2799000, retail: 3079000, cat: "Artistry Skincare", sub: "Anti Aging - LABS", note: "Isi: 1 Illuminating Serum, 1 Spot Corrector" },
+      { code: "126220", name: "Individual Serum", size: "30 ml", pv: 144.279, bv: 1350450, abo: 1499000, retail: 1649000, cat: "Artistry Skincare", sub: "Anti Aging - LABS" },
+
+      { code: "201507", name: "Vita Collagen Capsule", size: "1 box = 14 ea", pv: 66.322, bv: 655856, abo: 728000, retail: 801000, cat: "Artistry Skincare", sub: "Intensive Skin Care" },
+
+      { code: "203781", name: "Renewing Foaming Cleanser", size: "125 ml", pv: 37.810, bv: 349550, abo: 388000, retail: 427000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "203783", name: "Renewing Softening Toner", size: "200 ml", pv: 46.281, bv: 427928, abo: 475000, retail: 523000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "203784", name: "Renewing Reactivation Eye Cream", size: "15 ml", pv: 61.983, bv: 572973, abo: 636000, retail: 700000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "203785", name: "Renewing Reactivation Cream", size: "50 ml", pv: 90.186, bv: 834234, abo: 926000, retail: 1019000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "203786", name: "Firming Lifting Cream", size: "50 ml", pv: 98.450, bv: 910811, abo: 1011000, retail: 1112000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "203790", name: "Renewing Solution Mini Set", size: "1 set", pv: 56.405, bv: 534234, abo: 593000, retail: 652000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "203789", name: "Firming Solution Mini Set", size: "1 set", pv: 59.607, bv: 563964, abo: 626000, retail: 689000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "128047", name: "Omega Drops*", size: "20 ml", pv: 65.597, bv: 629730, abo: 699000, retail: 769000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION", note: "*Nantikan peluncurannya" },
+      { code: "205517", name: "Vitamin C+HA3 Daily Serum", size: "12 ml", pv: 69.204, bv: 680180, abo: 755000, retail: 831000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "127019", name: "Defying Serum", size: "30 ml", pv: 90.475, bv: 889189, abo: 987000, retail: 1086000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "127020", name: "Correcting Serum", size: "30 ml", pv: 98.656, bv: 970270, abo: 1077000, retail: 1185000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "204822", name: "Multi-Defense UV Protect SPF50+ UVA/UVB PA++++", size: "50 g", pv: 63.140, bv: 620721, abo: 689000, retail: 758000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+      { code: "127108", name: "Sleeping Mask", size: "80 ml", pv: 96.154, bv: 945045, abo: 1049000, retail: 1154000, cat: "Artistry Skincare", sub: "Anti Aging - SKIN NUTRITION" },
+
+      { code: "209618", name: "Illuminating Foam Cleanser", size: "125 ml", pv: 50.310, bv: 498198, abo: 553000, retail: 608000, cat: "Artistry Skincare", sub: "Pencerah Kulit - IDEAL RADIANCE" },
+      { code: "209619", name: "Illuminating Softening Lotion", size: "200 ml", pv: 56.198, bv: 565766, abo: 628000, retail: 691000, cat: "Artistry Skincare", sub: "Pencerah Kulit - IDEAL RADIANCE" },
+      { code: "209621", name: "Illuminating Milky Emulsion", size: "100 ml", pv: 69.525, bv: 688288, abo: 764000, retail: 840000, cat: "Artistry Skincare", sub: "Pencerah Kulit - IDEAL RADIANCE" },
+      { code: "209622", name: "Illuminating Moisture Cream", size: "50 ml", pv: 76.136, bv: 753153, abo: 836000, retail: 920000, cat: "Artistry Skincare", sub: "Pencerah Kulit - IDEAL RADIANCE" },
+
+      { code: "309288", name: "Artistry Brightening Sheet Mask", size: "25 ml x 5 sheet", pv: 9.240, bv: 45405, abo: 101000, retail: 111000, cat: "Artistry Skincare", sub: "Artistry Sheet Mask (Ezygoods)" },
+      { code: "310909", name: "Artistry Deep Hydrating Sheet Mask", size: "22 ml x 5 sheet", pv: 9.240, bv: 45405, abo: 101000, retail: 111000, cat: "Artistry Skincare", sub: "Artistry Sheet Mask (Ezygoods)" },
+
+      { code: "202339", name: "Polishing Mask", size: "100 g", pv: 44.112, bv: 445045, abo: 494000, retail: 543000, cat: "Artistry Skincare", sub: "Signature Select Mask" },
+      { code: "202340", name: "Brightening Mask", size: "100 g", pv: 46.798, bv: 471171, abo: 523000, retail: 575000, cat: "Artistry Skincare", sub: "Signature Select Mask" },
+      { code: "202341", name: "Firming Mask", size: "125 g", pv: 46.798, bv: 471171, abo: 523000, retail: 575000, cat: "Artistry Skincare", sub: "Signature Select Mask" },
+      { code: "202342", name: "Purifying Mask", size: "100 g", pv: 44.112, bv: 445045, abo: 494000, retail: 543000, cat: "Artistry Skincare", sub: "Signature Select Mask" },
+      { code: "202343", name: "Hydrating Mask", size: "100 g", pv: 46.798, bv: 471171, abo: 523000, retail: 575000, cat: "Artistry Skincare", sub: "Signature Select Mask" },
+
+      // --- KATEGORI: Artistry Makeup ---
+      { code: "214674", name: "Go Vibrant™ Sheer Lip Color - Sheer Lip Balm", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Sheer Lip Color" },
+
+      { code: "214144", name: "Go Vibrant™ Cream Lipstick - Saturday Peach (101)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214145", name: "Go Vibrant™ Cream Lipstick - Weekend Rose (102)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214146", name: "Go Vibrant™ Cream Lipstick - Mauvelous Morning (103)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214149", name: "Go Vibrant™ Cream Lipstick - Secret Crush Scarlet (106)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214150", name: "Go Vibrant™ Cream Lipstick - Take Charge Red (107)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214151", name: "Go Vibrant™ Cream Lipstick - Text Me Terracotta (108)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214152", name: "Go Vibrant™ Cream Lipstick - Spice Meets Nice (109)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+      { code: "214153", name: "Go Vibrant™ Cream Lipstick - Crush On Coral (110)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Cream Lipstick" },
+
+      { code: "214155", name: "Go Vibrant™ Matte Lipstick - Lunch Date Pink (201)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+      { code: "214156", name: "Go Vibrant™ Matte Lipstick - Photobomb Fuchsia (202)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+      { code: "214157", name: "Go Vibrant™ Matte Lipstick - Recharge Rose (203)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+      { code: "214158", name: "Go Vibrant™ Matte Lipstick - Road Trip Red (204)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+      { code: "214159", name: "Go Vibrant™ Matte Lipstick - Firecracker Red (205)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+      { code: "214162", name: "Go Vibrant™ Matte Lipstick - Lazy Day Latte (208)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+      { code: "214163", name: "Go Vibrant™ Matte Lipstick - Love Note Nude (209)", size: "3,8 g", pv: 30.896, bv: 304505, abo: 338000, retail: 372000, cat: "Artistry Makeup", sub: "Go Vibrant™ Matte Lipstick" },
+
+      { code: "126745", name: "Go Vibrant Brow Pencil + Tinted Gel - True Black", size: "0,18 g / 2,5 g", pv: 25.314, bv: 249550, abo: 277000, retail: 305000, cat: "Artistry Makeup", sub: "Go Vibrant Brow Pencil + Tinted Gel" },
+      { code: "126746", name: "Go Vibrant Brow Pencil + Tinted Gel - Taupe", size: "0,18 g / 2,5 g", pv: 25.314, bv: 249550, abo: 277000, retail: 305000, cat: "Artistry Makeup", sub: "Go Vibrant Brow Pencil + Tinted Gel" },
+      { code: "126747", name: "Go Vibrant Brow Pencil + Tinted Gel - Dark Brown", size: "0,18 g / 2,5 g", pv: 25.314, bv: 249550, abo: 277000, retail: 305000, cat: "Artistry Makeup", sub: "Go Vibrant Brow Pencil + Tinted Gel" },
+
+      { code: "126744", name: "Go Vibrant Waterproof Pencil Eyeliner - Natural Black", size: "0,1 g", pv: 24.640, bv: 242342, abo: 269000, retail: 296000, cat: "Artistry Makeup", sub: "Eye Makeup" },
+      { code: "126740", name: "Go Vibrant Waterproof Length Serum Mascara - Black", size: "8,5 ml", pv: 30.319, bv: 283784, abo: 315000, retail: 347000, cat: "Artistry Makeup", sub: "Eye Makeup" },
+      { code: "127845", name: "Go Vibrant 3in1 Volume Mascara - Black", size: "7,5 g", pv: 30.319, bv: 283784, abo: 315000, retail: 347000, cat: "Artistry Makeup", sub: "Eye Makeup" },
+
+      { code: "127469", name: "Future Glow Cushion Foundation - N21", size: "15 g x 2", pv: 77.770, bv: 764865, abo: 849000, retail: 934000, cat: "Artistry Makeup", sub: "Future Glow Cushion Foundation SPF 50+ PA++++" },
+      { code: "127470", name: "Future Glow Cushion Foundation - N23", size: "15 g x 2", pv: 77.770, bv: 764865, abo: 849000, retail: 934000, cat: "Artistry Makeup", sub: "Future Glow Cushion Foundation SPF 50+ PA++++" },
+
+      { code: "127449", name: "Ever Perfect Longwearing Foundation - Shell", size: "30 ml", pv: 52.071, bv: 512613, abo: 569000, retail: 626000, cat: "Artistry Makeup", sub: "Ever Perfect Longwearing Foundation SPF 25 PA+++" },
+      { code: "127451", name: "Ever Perfect Longwearing Foundation - Ivory", size: "30 ml", pv: 52.071, bv: 512613, abo: 569000, retail: 626000, cat: "Artistry Makeup", sub: "Ever Perfect Longwearing Foundation SPF 25 PA+++" },
+      { code: "127453", name: "Ever Perfect Longwearing Foundation - Beige", size: "30 ml", pv: 52.071, bv: 512613, abo: 569000, retail: 626000, cat: "Artistry Makeup", sub: "Ever Perfect Longwearing Foundation SPF 25 PA+++" },
+      { code: "127455", name: "Ever Perfect Longwearing Foundation - Honey", size: "30 ml", pv: 52.071, bv: 512613, abo: 569000, retail: 626000, cat: "Artistry Makeup", sub: "Ever Perfect Longwearing Foundation SPF 25 PA+++" },
+      { code: "127462", name: "Ever Perfect Longwearing Foundation - Mocha", size: "30 ml", pv: 52.071, bv: 512613, abo: 569000, retail: 626000, cat: "Artistry Makeup", sub: "Ever Perfect Longwearing Foundation SPF 25 PA+++" },
+
+      { code: "126718", name: "Future Glow Serum Foundation - Shell", size: "30 ml", pv: 55.055, bv: 541441, abo: 601000, retail: 661000, cat: "Artistry Makeup", sub: "Future Glow Serum Foundation" },
+      { code: "126720", name: "Future Glow Serum Foundation - Ivory", size: "30 ml", pv: 55.055, bv: 541441, abo: 601000, retail: 661000, cat: "Artistry Makeup", sub: "Future Glow Serum Foundation" },
+      { code: "126722", name: "Future Glow Serum Foundation - Beige", size: "30 ml", pv: 55.055, bv: 541441, abo: 601000, retail: 661000, cat: "Artistry Makeup", sub: "Future Glow Serum Foundation" },
+      { code: "126724", name: "Future Glow Serum Foundation - Honey", size: "30 ml", pv: 55.055, bv: 541441, abo: 601000, retail: 661000, cat: "Artistry Makeup", sub: "Future Glow Serum Foundation" },
+      { code: "126731", name: "Future Glow Serum Foundation - Mocha", size: "30 ml", pv: 55.055, bv: 541441, abo: 601000, retail: 661000, cat: "Artistry Makeup", sub: "Future Glow Serum Foundation" },
+
+      { code: "127825", name: "Future Glow Serum Concealer - Fair", size: "6,5 ml", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Future Glow Serum Concealer" },
+      { code: "127826", name: "Future Glow Serum Concealer - Light", size: "6,5 ml", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Future Glow Serum Concealer" },
+      { code: "127827", name: "Future Glow Serum Concealer - Light Medium", size: "6,5 ml", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Future Glow Serum Concealer" },
+      { code: "127828", name: "Future Glow Serum Concealer - Medium", size: "6,5 ml", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Future Glow Serum Concealer" },
+
+      { code: "127467", name: "Ever Perfect Loose Setting Powder - Light to Medium", size: "16 g", pv: 38.404, bv: 377477, abo: 419000, retail: 461000, cat: "Artistry Makeup", sub: "Ever Perfect Loose Setting Powder" },
+      { code: "127468", name: "Ever Perfect Loose Setting Powder - Medium to Deep", size: "16 g", pv: 38.404, bv: 377477, abo: 419000, retail: 461000, cat: "Artistry Makeup", sub: "Ever Perfect Loose Setting Powder" },
+
+      { code: "127832", name: "Ever Perfect Powder Foundation Refill - Shell", size: "12 g", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Ever Perfect Powder Foundation - Refill" },
+      { code: "127833", name: "Ever Perfect Powder Foundation Refill - Cashmere", size: "12 g", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Ever Perfect Powder Foundation - Refill" },
+      { code: "127834", name: "Ever Perfect Powder Foundation Refill - Ivory", size: "12 g", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Ever Perfect Powder Foundation - Refill" },
+      { code: "127837", name: "Ever Perfect Powder Foundation Refill - Honey", size: "12 g", pv: 30.704, bv: 287387, abo: 319000, retail: 351000, cat: "Artistry Makeup", sub: "Ever Perfect Powder Foundation - Refill" },
+
+      { code: "127844", name: "Ever Perfect Powder Foundation Compact", size: "1 (satu)", pv: 7.652, bv: 71622, abo: 159000, retail: 175000, cat: "Artistry Makeup", sub: "Alat Bantu Penjualan Makeup" },
+      { code: "216104", name: "Pure White Foundation Sponge*", size: "1 (satu)", pv: 0, bv: 0, abo: 13000, retail: 14000, cat: "Artistry Makeup", sub: "Alat Bantu Penjualan Makeup", note: "*Dijual hingga stok habis" },
+      { code: "317618", name: "Brush Set", size: "1 set", pv: 16.844, bv: 165766, abo: 368000, retail: 405000, cat: "Artistry Makeup", sub: "Alat Bantu Penjualan Makeup" },
+
+      // --- KATEGORI: Snapskin & Personal Care ---
+      { code: "276638", name: "Easy Swipe Multi Mineral Anti-Pollution Cleansing Water", size: "250 ml", pv: 16.426, bv: 151351, abo: 168000, retail: 185000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "276639", name: "Snap, Wash, Clean! Anti Pollution Multi-Action Cleanser", size: "150 g", pv: 11.260, bv: 104054, abo: 116000, retail: 128000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "276645", name: "Dancing In The Rain! Pore Clarifying Mist Toner", size: "120 ml", pv: 15.393, bv: 141892, abo: 158000, retail: 174000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "276641", name: "Mattifying - Skin Booster Moisturizer", size: "50 g", pv: 18.492, bv: 171216, abo: 191000, retail: 210000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "276642", name: "Weightless - Face Sun Shield SPF 50+ PA++++", size: "30 g", pv: 15.909, bv: 146622, abo: 163000, retail: 179000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "307591", name: "Acne Gel", size: "30 g", pv: 9.433, bv: 92703, abo: 103000, retail: 113000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "307596", name: "Acne Serum", size: "20 ml", pv: 10.588, bv: 104054, abo: 116000, retail: 128000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "317673", name: "Brightening Deep Clean Foaming Cleanser", size: "150 g", pv: 14.919, bv: 146622, abo: 163000, retail: 179000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "317674", name: "Brightening Purifying Mist Toner", size: "120 ml", pv: 18.769, bv: 184459, abo: 205000, retail: 226000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "317675", name: "Brightening Intense Serum", size: "20 ml", pv: 12.609, bv: 123919, abo: 138000, retail: 152000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+      { code: "317676", name: "Brightening Radiant Boost Moisturizers", size: "50 ml", pv: 18.769, bv: 184459, abo: 205000, retail: 226000, cat: "Snapskin & Personal Care", sub: "SNAPSKIN" },
+
+      { code: "124106", name: "Multi-Action Toothpaste", size: "200 g", pv: 8.085, bv: 80180, abo: 89000, retail: 98000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "124107", name: "Multi-Action Toothpaste Travel Size", size: "50 g", pv: 4.620, bv: 45946, abo: 51000, retail: 56000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "312233", name: "Multi-Action Toothpaste Herbal", size: "200 g", pv: 10.106, bv: 100000, abo: 111000, retail: 122000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "119925", name: "Multi-Action Toothbrush with Bamboo Salt", size: "4 buah/kotak", pv: 17.045, bv: 162162, abo: 180000, retail: 198000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "124112", name: "Multi-Action Dental Floss", size: "2 pcs/pack; @50 m", pv: 10.940, bv: 107207, abo: 119000, retail: 131000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "124108", name: "Multi-Action Oral Rinse", size: "72 ml", pv: 16.074, bv: 158559, abo: 176000, retail: 194000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "124111", name: "Mint Refresher Spray", size: "14 ml", pv: 6.449, bv: 63964, abo: 71000, retail: 78000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+      { code: "120519", name: "Glister Kids Toothpaste", size: "85 g", pv: 6.343, bv: 62162, abo: 69000, retail: 76000, cat: "Snapskin & Personal Care", sub: "GLISTER" },
+
+      { code: "125913", name: "G&H Nourish+ Complexion Bar Soap", size: "250 g", pv: 14.341, bv: 141441, abo: 157000, retail: 173000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125890", name: "G&H Nourish+ Body Wash", size: "400 ml", pv: 11.859, bv: 116216, abo: 129000, retail: 142000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125891", name: "G&H Nourish+ Body Lotion", size: "400 ml", pv: 12.778, bv: 125225, abo: 139000, retail: 153000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125892", name: "G&H Refresh+ Exfoliating Body Wash", size: "400 ml", pv: 11.859, bv: 116216, abo: 129000, retail: 142000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125893", name: "G&H Refresh+ Body Milk", size: "400 ml", pv: 10.112, bv: 99099, abo: 110000, retail: 121000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125897", name: "G&H Protect+ Bar Soap", size: "6 x @150 g", pv: 39.805, bv: 390090, abo: 433000, retail: 476000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125894", name: "G&H Protect+ Hand Soap", size: "250 ml", pv: 12.416, bv: 122523, abo: 136000, retail: 150000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125898", name: "G&H Protect+ Antiperspirant Deodorant Spray", size: "200 ml", pv: 14.245, bv: 140541, abo: 156000, retail: 172000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+      { code: "125896", name: "G&H Protect+ Antiperspirant Deodorant Roll-On", size: "100 ml", pv: 10.780, bv: 106306, abo: 118000, retail: 130000, cat: "Snapskin & Personal Care", sub: "G&H Body Care" },
+
+      { code: "126455", name: "2-in-1 Shampoo Conditioner", size: "280 ml", pv: 20.020, bv: 197297, abo: 219000, retail: 241000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126452", name: "Intensive Repair Shampoo", size: "280 ml", pv: 19.154, bv: 188288, abo: 209000, retail: 230000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126454", name: "Intensive Repair Conditioner", size: "280 ml", pv: 19.154, bv: 188288, abo: 209000, retail: 230000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126465", name: "Intensive Repair Hair Treatment", size: "250 ml", pv: 21.560, bv: 212613, abo: 236000, retail: 260000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126463", name: "Anti-Dandruff Scalp & Hair Shampoo", size: "280 ml", pv: 20.886, bv: 205405, abo: 228000, retail: 251000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126457", name: "Anti-Hair Fall Shampoo", size: "280 ml", pv: 20.886, bv: 205405, abo: 228000, retail: 251000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126459", name: "Anti-Hair Fall Conditioner", size: "280 ml", pv: 20.886, bv: 205405, abo: 228000, retail: 251000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+      { code: "126466", name: "Anti-Hair Fall Scalp Tonic", size: "120 ml", pv: 28.779, bv: 282883, abo: 314000, retail: 345000, cat: "Snapskin & Personal Care", sub: "SATINIQUE Hair Care" },
+
+      { code: "126308", name: "Baby Wash & Shampoo", size: "400 ml", pv: 18.384, bv: 181081, abo: 201000, retail: 221000, cat: "Snapskin & Personal Care", sub: "G&H Baby" },
+      { code: "126309", name: "Baby Lotion", size: "400 ml", pv: 18.961, bv: 186486, abo: 207000, retail: 228000, cat: "Snapskin & Personal Care", sub: "G&H Baby" },
+
+      { code: "122206", name: "Sudzy Shampoo", size: "275 ml", pv: 8.549, bv: 83784, abo: 93000, retail: 102000, cat: "Snapskin & Personal Care", sub: "SUDZY Kids" },
+      { code: "102208", name: "Sudzy Bath Gel", size: "275 ml", pv: 8.549, bv: 83784, abo: 93000, retail: 102000, cat: "Snapskin & Personal Care", sub: "SUDZY Kids" },
+
+      // --- KATEGORI: Amway Home ---
+      { code: "409849", name: "SA8 Premium Concentrated Laundry Detergent", size: "3 kg", pv: 36.312, bv: 355856, abo: 395000, retail: 435000, cat: "Amway Home", sub: "Perawatan Pakaian" },
+      { code: "402532", name: "SA8 Liquid Concentrated Laundry Detergent", size: "1 liter", pv: 19.029, bv: 186486, abo: 207000, retail: 228000, cat: "Amway Home", sub: "Perawatan Pakaian" },
+      { code: "400480", name: "SA8 Concentrated Fabric Softener White Floral", size: "1 liter", pv: 9.744, bv: 95495, abo: 106000, retail: 117000, cat: "Amway Home", sub: "Perawatan Pakaian" },
+      { code: "404485", name: "SA8 All Fabric Bleach", size: "1 kg", pv: 18.110, bv: 177477, abo: 197000, retail: 217000, cat: "Amway Home", sub: "Perawatan Pakaian" },
+      { code: "400403", name: "SA8 Prewash Spray Soil & Stain Remover", size: "350 g", pv: 13.238, bv: 129730, abo: 144000, retail: 158000, cat: "Amway Home", sub: "Perawatan Pakaian" },
+
+      { code: "410488", name: "Dish Drops Concentrated Dishwashing Liquid", size: "1 liter", pv: 8.090, bv: 79279, abo: 88000, retail: 97000, cat: "Amway Home", sub: "Perawatan Dapur & Rumah" },
+      { code: "410001", name: "L.O.C Multi-purpose Cleaner", size: "1 liter", pv: 8.090, bv: 79279, abo: 88000, retail: 97000, cat: "Amway Home", sub: "Perawatan Dapur & Rumah" },
+      { code: "413878", name: "Pursue Disinfectant Cleaner", size: "1 liter", pv: 10.848, bv: 106306, abo: 118000, retail: 130000, cat: "Amway Home", sub: "Perawatan Dapur & Rumah" },
+
+      { code: "410483", name: "Amway Pistol Grip Sprayer", size: "1 (satu)", pv: 0, bv: 0, abo: 34000, retail: 37000, cat: "Amway Home", sub: "Alat Bantu Penjualan" },
+      { code: "415113", name: "Amway Pour & Measure Cap", size: "1 (satu)", pv: 0, bv: 0, abo: 19000, retail: 21000, cat: "Amway Home", sub: "Alat Bantu Penjualan" },
+      { code: "413972", name: "Amway 1 Litre Dispenser Pump", size: "1 (satu)", pv: 0, bv: 0, abo: 19000, retail: 21000, cat: "Amway Home", sub: "Alat Bantu Penjualan" },
+      { code: "410487", name: "Amway Plastic Squeeze Bottle", size: "1 (satu)", pv: 0, bv: 0, abo: 21000, retail: 23000, cat: "Amway Home", sub: "Alat Bantu Penjualan" },
+
+      { code: "433417", name: "APSA-800 WSC", size: "1 liter", pv: 15.428, bv: 141441, abo: 157000, retail: 173000, cat: "Amway Home", sub: "Agriculture (Produk Pertanian)" },
+      { code: "434667", name: "Nutrifarm AG", size: "1 liter", pv: 37.674, bv: 331532, abo: 368000, retail: 405000, cat: "Amway Home", sub: "Agriculture (Produk Pertanian)" },
+
+      // --- KATEGORI: HomeTech ---
+      { code: "500539", name: "ATMOSPHERE SKY Unit", size: "1 unit", pv: 1865.933, bv: 19357658, abo: 21487000, retail: 23636000, cat: "HomeTech", sub: "ATMOSPHERE SKY" },
+      { code: "500540", name: "ATMOSPHERE SKY HEPA Filter", size: "satu", pv: 242.497, bv: 2358559, abo: 2618000, retail: 2880000, cat: "HomeTech", sub: "ATMOSPHERE SKY" },
+      { code: "500541", name: "ATMOSPHERE SKY ODOR Filter", size: "satu", pv: 178.970, bv: 1693694, abo: 1880000, retail: 2068000, cat: "HomeTech", sub: "ATMOSPHERE SKY" },
+      { code: "500542", name: "ATMOSPHERE SKY Pre Filter", size: "satu", pv: 0, bv: 0, abo: 335000, retail: 369000, cat: "HomeTech", sub: "ATMOSPHERE SKY" },
+
+      { code: "508040", name: "ATMOSPHERE Odor Filter", size: "satu", pv: 152.261, bv: 1453153, abo: 1613000, retail: 1774000, cat: "HomeTech", sub: "ATMOSPHERE" },
+      { code: "501078", name: "ATMOSPHERE HEPA Filter", size: "satu", pv: 206.037, bv: 2005405, abo: 2226000, retail: 2449000, cat: "HomeTech", sub: "ATMOSPHERE" },
+      { code: "503355", name: "ATMOSPHERE Pre Filter", size: "satu", pv: 0, bv: 0, abo: 224000, retail: 246000, cat: "HomeTech", sub: "ATMOSPHERE" },
+
+      { code: "504746", name: "ATMOSPHERE MINI Unit", size: "1 unit", pv: 936.580, bv: 9932432, abo: 11025000, retail: 12128000, cat: "HomeTech", sub: "ATMOSPHERE MINI" },
+      { code: "503322", name: "MINI Replacement Filter 3 in 1", size: "satu", pv: 188.414, bv: 1883784, abo: 2091000, retail: 2300000, cat: "HomeTech", sub: "ATMOSPHERE MINI" },
+
+      { code: "501637", name: "ATMOSPHERE Drive**", size: "1 unit", pv: 545.971, bv: 5140541, abo: 5706000, retail: 6277000, cat: "HomeTech", sub: "ATMOSPHERE DRIVE", note: "**Dijual hingga stok habis" },
+      { code: "501638", name: "ATMOSPHERE Drive 3 in 1 Filter", size: "satu", pv: 96.694, bv: 910811, abo: 1011000, retail: 1112000, cat: "HomeTech", sub: "ATMOSPHERE DRIVE" },
+
+      { code: "122940", name: "New eSpring Unit", size: "1 unit", pv: 1677.660, bv: 15345045, abo: 17033000, retail: 18736000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "122943", name: "New eSpring Cartridge", size: "1 unit", pv: 187.872, bv: 1776577, abo: 1972000, retail: 2169000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "125627", name: "New eSpring Auxilliary Faucet Replacement Kit", size: "1 set", pv: 0, bv: 0, abo: 860000, retail: 946000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "127063", name: "New eSpring Pre-Filter Assembly", size: "satu", pv: 0, bv: 0, abo: 215000, retail: 237000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "127064", name: "New eSpring Tubing Set Replacement Kit", size: "1 set", pv: 0, bv: 0, abo: 226000, retail: 249000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "511117", name: "Electronics Module Assembly", size: "satu", pv: 0, bv: 0, abo: 1720000, retail: 1892000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "511118", name: "UV Assembly with Flow Sensor", size: "satu", pv: 0, bv: 0, abo: 2150000, retail: 2365000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "127066", name: "New eSpring Replacement Diverter Kit", size: "1 set", pv: 0, bv: 0, abo: 731000, retail: 804000, cat: "HomeTech", sub: "New eSpring" },
+      { code: "127068", name: "New eSpring Wall Mount Bracket Kit", size: "1 set", pv: 0, bv: 0, abo: 301000, retail: 331000, cat: "HomeTech", sub: "New eSpring" },
+
+      { code: "500186", name: "eSpring Cartridge", size: "satu", pv: 187.872, bv: 1776577, abo: 1972000, retail: 2169000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+      { code: "500187", name: "eSpring Pre Filter", size: "satu", pv: 0, bv: 0, abo: 246000, retail: 271000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+      { code: "510585", name: "Dual Line Tubing Assy Faucet", size: "1 set", pv: 0, bv: 0, abo: 149000, retail: 164000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+      { code: "510582", name: "eSpring Hayakawa Diverter", size: "satu", pv: 0, bv: 0, abo: 718000, retail: 790000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+      { code: "510618", name: "eSpring Elbow Kit", size: "1 set", pv: 0, bv: 0, abo: 70000, retail: 77000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+      { code: "510663", name: "eSpring Auxilliary Faucet", size: "1 set", pv: 0, bv: 0, abo: 1086000, retail: 1195000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+      { code: "510417", name: "Electronic Module", size: "satu", pv: 0, bv: 0, abo: 1136000, retail: 1250000, cat: "HomeTech", sub: "eSpring (Legacy)" },
+
+      // --- KATEGORI: Lokal & UKMWay ---
+      { code: "317623", name: "Noxxa Rice Cooker Rendah Gula", size: "1 unit", pv: 242.178, bv: 1126126, abo: 2500000, retail: 2750000, cat: "Lokal & UKMWay", sub: "Healthy Kitchen Appliances" },
+      { code: "317743", name: "Noxxa Electric Multifunction Pressure Cooker", size: "1 unit", pv: 251.694, bv: 1177928, abo: 2615000, retail: 2877000, cat: "Lokal & UKMWay", sub: "Healthy Kitchen Appliances" },
+      { code: "317752", name: "Nutribullet Combo", size: "1 unit", pv: 250.250, bv: 1171171, abo: 2600000, retail: 2860000, cat: "Lokal & UKMWay", sub: "Healthy Kitchen Appliances" },
+
+      { code: "317685", name: "Ceramic Strainer", size: "1 buah", pv: 0, bv: 0, abo: 325000, retail: 358000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Rice Cooker Rendah Gula" },
+      { code: "317686", name: "Inner Pot Stainless Steel", size: "1 buah", pv: 0, bv: 0, abo: 250000, retail: 275000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Rice Cooker Rendah Gula" },
+
+      { code: "294440", name: "Ceramic Coating Inner Pot", size: "1 buah", pv: 0, bv: 0, abo: 400000, retail: 440000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "294446", name: "Gasket Floater Valve", size: "1 buah", pv: 0, bv: 0, abo: 5000, retail: 6000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "294448", name: "Power Cord", size: "1 buah", pv: 0, bv: 0, abo: 79000, retail: 87000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "296661", name: "Gasket Lid", size: "1 buah", pv: 0, bv: 0, abo: 40000, retail: 44000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "296663", name: "Inner Housing", size: "1 buah", pv: 0, bv: 0, abo: 170000, retail: 187000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "296662", name: "Floating Valve", size: "1 buah", pv: 0, bv: 0, abo: 5000, retail: 6000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "296444", name: "Racket of Lid Gasket", size: "1 buah", pv: 0, bv: 0, abo: 25000, retail: 28000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "294449", name: "Silicon Stud of Lid Rack", size: "1 buah", pv: 0, bv: 0, abo: 5000, retail: 6000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "294447", name: "Water Drip Collector", size: "1 buah", pv: 0, bv: 0, abo: 10000, retail: 11000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "290444", name: "Lid Cover Complete Set", size: "1 buah", pv: 0, bv: 0, abo: 500000, retail: 550000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+      { code: "288666", name: "Pressure Regulator Knob", size: "1 buah", pv: 0, bv: 0, abo: 35000, retail: 39000, cat: "Lokal & UKMWay", sub: "Spare Parts Noxxa Electric Multifunction Pressure Cooker" },
+
+      { code: "317578", name: "Oil Refreshment", size: "10 ml", pv: 22.087, bv: 102703, abo: 228000, retail: 251000, cat: "Lokal & UKMWay", sub: "TANAMERA" },
+      { code: "317579", name: "Oil Zen", size: "10 ml", pv: 22.087, bv: 102703, abo: 228000, retail: 251000, cat: "Lokal & UKMWay", sub: "TANAMERA" },
+      { code: "317580", name: "Oil Recharge", size: "10 ml", pv: 22.087, bv: 102703, abo: 228000, retail: 251000, cat: "Lokal & UKMWay", sub: "TANAMERA" },
+      { code: "317581", name: "Aroma Diffuser", size: "1 unit", pv: 66.066, bv: 307207, abo: 682000, retail: 750000, cat: "Lokal & UKMWay", sub: "TANAMERA" },
+
+      // --- KATEGORI: Literatur ---
+      { code: "274274", name: "Katalog Produk", size: "satu", pv: 0, bv: 0, abo: 20000, retail: 0, cat: "Literatur", sub: "Perangkat Bantu Penjualan & Literatur" },
+      { code: "274319", name: "Buku Nutri A-Z", size: "satu", pv: 0, bv: 0, abo: 50000, retail: 0, cat: "Literatur", sub: "Perangkat Bantu Penjualan & Literatur" },
+      { code: "307544", name: "Kalori & Nutrisi", size: "satu", pv: 0, bv: 0, abo: 40000, retail: 0, cat: "Literatur", sub: "Perangkat Bantu Penjualan & Literatur" },
+    ];
+
+    const categories = [
+      "Semua",
+      "Nutrilite",
+      "Artistry Skincare",
+      "Artistry Makeup",
+      "Snapskin & Personal Care",
+      "Amway Home",
+      "HomeTech",
+      "Lokal & UKMWay",
+      "Literatur"
+    ];
+
+    // State aplikasi
+    let activeCategory = "Semua";
+    let priceMode = "both"; // 'both' | 'abo' | 'retail'
+    let searchQuery = "";
+    let cart = {}; // { [code]: qty }
+
+    // Helper format Rupiah & angka Indonesia
+    const formatRp = (num) => {
+      if (!num || num === 0) return "-";
+      return "Rp " + Math.round(num).toLocaleString("id-ID");
+    };
+    const formatRpZero = (num) => "Rp " + Math.round(num || 0).toLocaleString("id-ID");
+    const formatPv = (num) => num === 0 ? "-" : num.toFixed(3).replace(".", ",");
+    const formatPvTotal = (num) => num.toFixed(3).replace(".", ",");
+    const formatBv = (num) => num === 0 ? "-" : Math.round(num).toLocaleString("id-ID");
+
+    // Elemen DOM
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const categoryChips = document.getElementById("categoryChips");
+    const productList = document.getElementById("productList");
+    const emptyState = document.getElementById("emptyState");
+    const productCountBadge = document.getElementById("productCountBadge");
+
+    const cartItemCount = document.getElementById("cartItemCount");
+    const barTotalPv = document.getElementById("barTotalPv");
+    const barTotalAbo = document.getElementById("barTotalAbo");
+    const barTotalProfit = document.getElementById("barTotalProfit");
+
+    const cartModal = document.getElementById("cartModal");
+    const cartModalBackdrop = document.getElementById("cartModalBackdrop");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsContainer = document.getElementById("cartItemsContainer");
+    const modalTotalAbo = document.getElementById("modalTotalAbo");
+    const modalTotalRetail = document.getElementById("modalTotalRetail");
+    const modalTotalProfit = document.getElementById("modalTotalProfit");
+    const modalTotalPv = document.getElementById("modalTotalPv");
+    const modalTotalBv = document.getElementById("modalTotalBv");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+    const toast = document.getElementById("toast");
+
+    // Toast notification
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    // Render Category Filter Chips
+    function renderCategoryChips() {
+      categoryChips.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            data-cat="${cat}"
+            class="cat-chip shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full border transition-all active:scale-95 ${
+              isActive
+                ? 'bg-brand-dark text-white border-brand-dark shadow-sm'
+                : 'bg-brand-sage/60 text-brand-dark border-brand-muted hover:bg-brand-sage'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".cat-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCategoryChips();
+          renderProducts();
+        });
+      });
+    }
+
+    // Filter produk
+    function getFilteredProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      return rawCatalog.filter(item => {
+        const matchCat = activeCategory === "Semua" || item.cat === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          item.name.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q) ||
+          item.sub.toLowerCase().includes(q) ||
+          (item.note && item.note.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    // Render daftar produk
+    function renderProducts() {
+      const filtered = getFilteredProducts();
+      productCountBadge.textContent = `${filtered.length} produk`;
+
+      if (filtered.length === 0) {
+        productList.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      productList.innerHTML = filtered.map(item => {
+        const qty = cart[item.code] || 0;
+        const showAbo = priceMode === "both" || priceMode === "abo";
+        const showRetail = priceMode === "both" || priceMode === "retail";
+
+        return `
+          <article class="bg-warm-card rounded-2xl border border-warm-border p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.03)] transition hover:border-brand-muted">
+            <!-- Baris Atas: Kode + Kategori + Ukuran -->
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="shrink-0 font-mono text-[11px] font-bold bg-brand-sage text-brand-dark px-2 py-0.5 rounded-md">${item.code}</span>
+                <span class="text-[10px] font-semibold text-warm-sub truncate">${item.sub}</span>
+              </div>
+              <span class="shrink-0 text-[10px] font-bold text-warm-text bg-warm-bg border border-warm-border px-2 py-0.5 rounded-md">${item.size}</span>
+            </div>
+
+            <!-- Nama Produk -->
+            <h3 class="text-sm font-bold text-warm-text leading-snug">${item.name}</h3>
+            ${item.note ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 mt-1.5 leading-snug">${item.note}</p>` : ""}
+
+            <!-- Blok Harga -->
+            <div class="mt-2.5 grid ${priceMode === 'both' ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+              ${showAbo ? `
+                <div class="bg-brand-sage/45 rounded-xl px-2.5 py-2 border border-brand-muted/70">
+                  <p class="text-[10px] font-semibold text-brand-dark/80 uppercase tracking-wide">Harga ABO / PP</p>
+                  <p class="text-[15px] font-extrabold text-brand-dark mt-0.5">${formatRp(item.abo)}</p>
+                </div>
+              ` : ""}
+              ${showRetail ? `
+                <div class="bg-warm-bg rounded-xl px-2.5 py-2 border border-warm-border">
+                  <p class="text-[10px] font-semibold text-warm-sub uppercase tracking-wide">Harga Eceran</p>
+                  <p class="text-[15px] font-extrabold text-warm-text mt-0.5">${formatRp(item.retail)}</p>
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- Baris Bawah: PV/BV & Tombol Keranjang -->
+            <div class="mt-2.5 pt-2 border-t border-warm-border/70 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-[11px] text-warm-sub font-semibold">
+                <span>PV <strong class="text-warm-text">${formatPv(item.pv)}</strong></span>
+                <span class="text-warm-border">|</span>
+                <span>BV <strong class="text-warm-text">${formatBv(item.bv)}</strong></span>
+              </div>
+
+              ${qty > 0 ? `
+                <div class="flex items-center gap-1 bg-brand-sage rounded-xl p-0.5 border border-brand-muted">
+                  <button
+                    type="button"
+                    onclick="updateQty('${item.code}', -1)"
+                    class="w-8 h-8 rounded-lg bg-white text-brand-dark font-extrabold text-base flex items-center justify-center shadow-sm active:scale-90"
+                    aria-label="Kurangi jumlah"
+                  >−</button>
+                  <span class="min-w-[24px] text-center text-xs font-extrabold text-brand-dark">${qty}</span>
+                  <button
+                    type="button"
+                    onclick="updateQty('${item.code}', 1)"
+                    class="w-8 h-8 rounded-lg bg-brand-dark text-white font-extrabold text-base flex items-center justify-center shadow-sm active:scale-90"
+                    aria-label="Tambah jumlah"
+                  >+</button>
+                </div>
+              ` : `
+                <button
+                  type="button"
+                  onclick="updateQty('${item.code}', 1)"
+                  class="shrink-0 bg-brand-dark hover:bg-brand active:scale-95 text-white text-[11px] font-bold px-3 py-2 rounded-xl shadow-sm transition flex items-center gap-1"
+                >
+                  <span>+ Keranjang</span>
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Update jumlah item di keranjang
+    window.updateQty = function(code, delta) {
+      const next = (cart[code] || 0) + delta;
+      if (next <= 0) {
+        delete cart[code];
+      } else {
+        cart[code] = next;
+      }
+      updateCartSummary();
+      renderProducts();
+      if (!cartModal.classList.contains("hidden")) {
+        renderCartModalItems();
+      }
+    };
+
+    // Hitung total keranjang
+    function calculateTotals() {
+      let totalQty = 0;
+      let totalAbo = 0;
+      let totalRetail = 0;
+      let totalPv = 0;
+      let totalBv = 0;
+      const items = [];
+
+      Object.entries(cart).forEach(([code, qty]) => {
+        const prod = rawCatalog.find(p => p.code === code);
+        if (!prod) return;
+        const effectiveRetail = prod.retail > 0 ? prod.retail : prod.abo;
+        totalQty += qty;
+        totalAbo += prod.abo * qty;
+        totalRetail += effectiveRetail * qty;
+        totalPv += prod.pv * qty;
+        totalBv += prod.bv * qty;
+        items.push({ ...prod, qty, effectiveRetail });
+      });
+
+      return {
+        totalQty,
+        totalAbo,
+        totalRetail,
+        totalProfit: Math.max(0, totalRetail - totalAbo),
+        totalPv,
+        totalBv,
+        items
+      };
+    }
+
+    // Update tampilan floating bar & modal summary
+    function updateCartSummary() {
+      const t = calculateTotals();
+      cartItemCount.textContent = t.totalQty;
+      barTotalPv.textContent = formatPvTotal(t.totalPv);
+      barTotalAbo.textContent = formatRpZero(t.totalAbo);
+      barTotalProfit.textContent = formatRpZero(t.totalProfit);
+
+      modalTotalAbo.textContent = formatRpZero(t.totalAbo);
+      modalTotalRetail.textContent = formatRpZero(t.totalRetail);
+      modalTotalProfit.textContent = formatRpZero(t.totalProfit);
+      modalTotalPv.textContent = formatPvTotal(t.totalPv);
+      modalTotalBv.textContent = Math.round(t.totalBv).toLocaleString("id-ID");
+    }
+
+    // Render item di dalam modal keranjang
+    function renderCartModalItems() {
+      const t = calculateTotals();
+      if (t.items.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-10 px-4">
+            <p class="text-sm font-bold text-warm-text">Keranjang masih kosong</p>
+            <p class="text-xs text-warm-sub mt-1">Tekan tombol <strong>+ Keranjang</strong> pada produk untuk mulai menghitung.</p>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = t.items.map(item => `
+        <div class="bg-white rounded-xl border border-warm-border p-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-[10px] font-bold bg-brand-sage text-brand-dark px-1.5 py-0.5 rounded">${item.code}</span>
+              <span class="text-[10px] text-warm-sub font-medium">${item.size}</span>
+            </div>
+            <p class="text-xs font-bold text-warm-text truncate mt-1">${item.name}</p>
+            <div class="flex flex-wrap items-center gap-x-2 text-[11px] mt-0.5">
+              <span class="font-bold text-brand-dark">ABO: ${formatRpZero(item.abo * item.qty)}</span>
+              ${item.retail > 0 ? `<span class="text-warm-sub">Eceran: ${formatRpZero(item.retail * item.qty)}</span>` : ""}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 shrink-0 bg-warm-bg rounded-xl p-0.5 border border-warm-border">
+            <button
+              type="button"
+              onclick="updateQty('${item.code}', -1)"
+              class="w-8 h-8 rounded-lg bg-white text-brand-dark font-extrabold text-base flex items-center justify-center shadow-sm active:scale-90"
+            >−</button>
+            <span class="min-w-[22px] text-center text-xs font-extrabold text-warm-text">${item.qty}</span>
+            <button
+              type="button"
+              onclick="updateQty('${item.code}', 1)"
+              class="w-8 h-8 rounded-lg bg-brand-dark text-white font-extrabold text-base flex items-center justify-center shadow-sm active:scale-90"
+            >+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Salin ringkasan ke clipboard (kompatibel iFrame dengan execCommand)
+    function copySummaryToClipboard() {
+      const t = calculateTotals();
+      if (t.items.length === 0) {
+        showToast("Keranjang masih kosong!");
+        return;
+      }
+
+      const showAbo = document.getElementById("optAbo").checked;
+      const showRetail = document.getElementById("optRetail").checked;
+      const showMargin = document.getElementById("optMargin").checked;
+      const showPv = document.getElementById("optPv").checked;
+      const showBv = document.getElementById("optBv").checked;
+
+      const lines = [
+        "*RINCIAN ORDER AMWAY (MEI 2026)*",
+        "----------------------------------"
+      ];
+      t.items.forEach((item, idx) => {
+        lines.push(`${idx + 1}. [${item.code}] ${item.name} (${item.size}) x${item.qty}`);
+
+        const priceParts = [];
+        if (showAbo) priceParts.push(`ABO/PP: ${formatRpZero(item.abo * item.qty)}`);
+        if (showRetail) priceParts.push(`Eceran: ${item.retail > 0 ? formatRpZero(item.retail * item.qty) : '-'}`);
+        if (priceParts.length > 0) {
+          lines.push(`   • ${priceParts.join(" | ")}`);
+        }
+
+        const pointParts = [];
+        if (showPv) pointParts.push(`PV: ${formatPvTotal(item.pv * item.qty)}`);
+        if (showBv) pointParts.push(`BV: ${Math.round(item.bv * item.qty).toLocaleString("id-ID")}`);
+        if (pointParts.length > 0) {
+          lines.push(`   • ${pointParts.join(" | ")}`);
+        }
+      });
+
+      lines.push("----------------------------------");
+      lines.push(`Total Item: ${t.totalQty}`);
+      if (showAbo) lines.push(`Total Harga ABO/PP: *${formatRpZero(t.totalAbo)}*`);
+      if (showRetail) lines.push(`Total Harga Eceran: *${formatRpZero(t.totalRetail)}*`);
+      if (showMargin) lines.push(`Est. Margin Eceran: *${formatRpZero(t.totalProfit)}*`);
+
+      const totalPointParts = [];
+      if (showPv) totalPointParts.push(`Total PV: ${formatPvTotal(t.totalPv)}`);
+      if (showBv) totalPointParts.push(`Total BV: ${Math.round(t.totalBv).toLocaleString("id-ID")}`);
+      if (totalPointParts.length > 0) {
+        lines.push(totalPointParts.join(" | "));
+      }
+
+      const text = lines.join("\n");
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Ringkasan disalin! Siap paste ke WA");
+      } catch (err) {
+        showToast("Gagal menyalin teks");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Generate high-res PNG icon (Huruf A hitam di atas lingkaran putih) & Web App Manifest
+    function setupPwaManifestAndIcon() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+
+        // Lingkaran putih penuh
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(256, 256, 256, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Huruf A hitam tebal di tengah
+        ctx.fillStyle = "#000000";
+        ctx.font = "900 320px Inter, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("A", 256, 276);
+
+        const pngDataUrl = canvas.toDataURL("image/png");
+
+        // Update Apple Touch Icon ke PNG agar tajam di iOS & Android
+        const appleIcon = document.getElementById("appleTouchIcon");
+        if (appleIcon) appleIcon.setAttribute("href", pngDataUrl);
+
+        // Buat Web App Manifest dinamis via Blob URL
+        const manifest = {
+          name: "Cek Harga Amway Mei 2026",
+          short_name: "Amway Harga",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#f7f6f2",
+          theme_color: "#1f3a2e",
+          icons: [
+            { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestUrl;
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        // Fallback aman ke SVG data-URI di <head>
+      }
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      searchInput.focus();
+      renderProducts();
+    });
+
+    document.querySelectorAll(".price-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        priceMode = btn.dataset.mode;
+        document.querySelectorAll(".price-mode-btn").forEach(b => {
+          const active = b.dataset.mode === priceMode;
+          b.className = active
+            ? "price-mode-btn text-[11px] font-bold py-1.5 rounded-md transition-all bg-brand-dark text-white shadow-sm"
+            : "price-mode-btn text-[11px] font-bold py-1.5 rounded-md transition-all text-warm-sub hover:text-warm-text";
+        });
+        renderProducts();
+      });
+    });
+
+    openCartBtn.addEventListener("click", () => {
+      renderCartModalItems();
+      cartModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    });
+
+    const closeModal = () => {
+      cartModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    };
+    closeCartBtn.addEventListener("click", closeModal);
+    cartModalBackdrop.addEventListener("click", closeModal);
+
+    clearCartBtn.addEventListener("click", () => {
+      cart = {};
+      updateCartSummary();
+      renderCartModalItems();
+      renderProducts();
+      showToast("Keranjang dikosongkan");
+    });
+
+    copySummaryBtn.addEventListener("click", copySummaryToClipboard);
+
+    // Inisialisasi awal
+    setupPwaManifestAndIcon();
+    renderCategoryChips();
+    renderProducts();
+    updateCartSummary();
+  </script>
+</body>
+</html>
